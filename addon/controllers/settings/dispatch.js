@@ -62,6 +62,13 @@ export default class SettingsDispatchController extends Controller {
         return this.strategies.find((strategy) => strategy.name === this.adhocStrategy);
     }
 
+    /**
+     * atethat's "fast bud først" strategy, registered by the API app, has its own settings.
+     */
+    get usesRoutePriority() {
+        return this.adhocStrategy === 'route_priority';
+    }
+
     get usesOfferTimeout() {
         return this.adhocStrategy === 'sequential';
     }

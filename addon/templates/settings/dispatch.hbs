@@ -61,6 +61,9 @@
                     </InputGroup>
                 </div>
             </ContentPanel>
+            {{#if this.usesRoutePriority}}
+                <RoutePrioritySettings />
+            {{/if}}
             {{#if this.adhocConfigs.length}}
                 <ContentPanel @title={{t "settings.dispatch.section-configs"}} @open={{true}} @wrapperClass="bordered-classic">
                     {{#each this.adhocConfigs as |config|}}
