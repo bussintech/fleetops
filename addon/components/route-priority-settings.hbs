@@ -1,0 +1,134 @@
+<ContentPanel @title={{t "settings.dispatch.route-priority.title"}} @open={{true}} @wrapperClass="bordered-classic" data-test-route-priority>
+    <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">{{t "settings.dispatch.route-priority.intro"}}</p>
+
+    <InputGroup @name={{t "settings.dispatch.route-priority.enabled"}}>
+        <label class="flex items-center space-x-2 text-sm dark:text-gray-100">
+            <input type="checkbox" checked={{this.settings.enabled}} {{on "change" (fn this.setCompany "enabled")}} data-test-route-priority-enabled />
+            <span>{{t "settings.dispatch.route-priority.enabled-help-text"}}</span>
+        </label>
+    </InputGroup>
+
+    <div class="grid grid-cols-2 gap-x-6">
+        {{#each this.fields as |field|}}
+            <InputGroup
+                @name={{t (concat "settings.dispatch.route-priority.field-" field.key)}}
+                @helpText={{t (concat "settings.dispatch.route-priority.field-" field.key "-help-text") min=field.min max=field.max}}
+            >
+                <div class="oc-unit-input {{if (this.invalid this.settings field.key) 'oc-unit-input--error'}}">
+                    <input
+                        type="number"
+                        class="form-input"
+                        value={{get this.settings field.key}}
+                        min={{field.min}}
+                        max={{field.max}}
+                        aria-invalid={{if (this.invalid this.settings field.key) "true" "false"}}
+                        {{on "input" (fn this.setCompany field.key)}}
+                        data-test-route-priority-field={{field.key}}
+                    />
+                    <span class="oc-unit-input__unit">{{t (concat "settings.dispatch.route-priority.unit-" field.unit)}}</span>
+                </div>
+                {{#if (this.invalid this.settings field.key)}}
+                    <span class="oc-line__error mt-1" role="alert"><FaIcon @icon="circle-exclamation" />{{t
+                            "settings.dispatch.route-priority.range-error"
+                            min=field.min
+                            max=field.max
+                        }}</span>
+                {{/if}}
+            </InputGroup>
+        {{/each}}
+    </div>
+
+    <InputGroup @name={{t "settings.dispatch.route-priority.fallback"}} @helpText={{t "settings.dispatch.route-priority.fallback-help-text"}}>
+        <Select
+            @value={{this.settings.fallback}}
+            @options={{this.fallbacks}}
+            @optionLabel="label"
+            @optionValue="name"
+            @onSelect={{this.setFallback}}
+            class="w-full"
+            data-test-route-priority-fallback
+        />
+    </InputGroup>
+
+    <div class="flex justify-end">
+        <Button
+            @type="primary"
+            @size="sm"
+            @icon="save"
+            @text={{t "settings.dispatch.route-priority.save"}}
+            @onClick={{perform this.saveCompany}}
+            @disabled={{or this.saveCompany.isRunning this.companyInvalid}}
+            @isLoading={{or this.saveCompany.isRunning this.load.isRunning}}
+            data-test-route-priority-save
+        />
+    </div>
+</ContentPanel>
+
+<ContentPanel @title={{t "settings.dispatch.route-priority.areas-title"}} @open={{true}} @wrapperClass="bordered-classic" data-test-route-priority-areas>
+    <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">{{t "settings.dispatch.route-priority.areas-intro"}}</p>
+    {{#if this.areas.length}}
+        <InputGroup @name={{t "settings.dispatch.route-priority.area"}}>
+            <Select
+                @value={{this.selectedAreaId}}
+                @options={{this.areas}}
+                @optionLabel="name"
+                @optionValue="id"
+                @placeholder={{t "settings.dispatch.route-priority.area-placeholder"}}
+                @onSelect={{this.selectArea}}
+                class="w-full"
+                data-test-route-priority-area
+            />
+        </InputGroup>
+        {{#if this.selectedArea}}
+            <div class="grid grid-cols-2 gap-x-6">
+                {{#each this.fields as |field|}}
+                    <InputGroup @name={{t (concat "settings.dispatch.route-priority.field-" field.key)}}>
+                        <div class="oc-unit-input {{if (this.invalid this.areaDraft field.key) 'oc-unit-input--error'}}">
+                            <input
+                                type="number"
+                                class="form-input"
+                                value={{get this.areaDraft field.key}}
+                                placeholder={{get this.settings field.key}}
+                                min={{field.min}}
+                                max={{field.max}}
+                                aria-invalid={{if (this.invalid this.areaDraft field.key) "true" "false"}}
+                                {{on "input" (fn this.setArea field.key)}}
+                                data-test-route-priority-area-field={{field.key}}
+                            />
+                            <span class="oc-unit-input__unit">{{t (concat "settings.dispatch.route-priority.unit-" field.unit)}}</span>
+                        </div>
+                        {{#if (this.invalid this.areaDraft field.key)}}
+                            <span class="oc-line__error mt-1" role="alert"><FaIcon @icon="circle-exclamation" />{{t
+                                    "settings.dispatch.route-priority.range-error"
+                                    min=field.min
+                                    max=field.max
+                                }}</span>
+                        {{/if}}
+                    </InputGroup>
+                {{/each}}
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">{{t "settings.dispatch.route-priority.area-empty-help-text"}}</p>
+            <div class="flex justify-end space-x-2">
+                <Button
+                    @size="sm"
+                    @text={{t "settings.dispatch.route-priority.area-clear"}}
+                    @onClick={{perform this.clearArea}}
+                    @disabled={{this.clearArea.isRunning}}
+                    data-test-route-priority-area-clear
+                />
+                <Button
+                    @type="primary"
+                    @size="sm"
+                    @icon="save"
+                    @text={{t "settings.dispatch.route-priority.area-save"}}
+                    @onClick={{perform this.saveArea}}
+                    @disabled={{or this.saveArea.isRunning this.areaInvalid}}
+                    @isLoading={{this.saveArea.isRunning}}
+                    data-test-route-priority-area-save
+                />
+            </div>
+        {{/if}}
+    {{else}}
+        <p class="text-sm text-gray-500 dark:text-gray-400">{{t "settings.dispatch.route-priority.no-areas"}}</p>
+    {{/if}}
+</ContentPanel>

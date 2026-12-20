@@ -3891,6 +3891,43 @@ settings:
         setting-offer_timeout: time to accept
         setting-radius: search radius
         saved: Dispatch settings saved.
+        route-priority:
+            title: Route priority (fast bud først)
+            intro: A driver who already drives the same route at the same time of day is offered a similar order alone for a short time. If they decline or don’t answer, it goes to the other drivers.
+            enabled: Head start
+            enabled-help-text: Give drivers on the same route a head start
+            field-window: Head start
+            field-window-help-text: 'How long the driver has the order to themselves. Between {min} and {max}.'
+            field-pickup_radius: Distance between pickups
+            field-pickup_radius-help-text: 'Restaurants this close count as the same route. Between {min} and {max}.'
+            field-dropoff_radius: Distance between drop-offs
+            field-dropoff_radius-help-text: 'Between {min} and {max}.'
+            field-time_window: Time of day apart
+            field-time_window-help-text: 'Orders this close in time of day count as the same time. Between {min} and {max}.'
+            field-lookback_days: Earlier orders count for
+            field-lookback_days-help-text: 'How far back a driver’s earlier orders count. Between {min} and {max}.'
+            field-max_orders: Most orders per driver
+            field-max_orders-help-text: 'Unfinished orders a driver may carry, the new one included. Between {min} and {max}.'
+            unit-seconds: seconds
+            unit-metres: metres
+            unit-minutes: minutes
+            unit-days: days
+            unit-orders: orders
+            range-error: 'Enter a whole number between {min} and {max}.'
+            fallback: After the head start
+            fallback-help-text: How the order is offered to the other drivers.
+            save: Save route priority
+            saved: Route priority settings saved.
+            areas-title: Route priority by area
+            areas-intro: A service area can use its own values. Orders use the area their pickup lies in.
+            area: Service area
+            area-placeholder: Choose a service area
+            area-empty-help-text: Empty fields use the company values shown in grey.
+            area-save: Save area
+            area-saved: Area settings saved.
+            area-clear: Use company values
+            area-cleared: The area now uses the company values.
+            no-areas: No service areas yet. Create one under Service Areas to give it its own values.
     telematics:
         telematics-settings: Telematics Settings
         intro: Choose how long your organization keeps device events and position history within the limits set by your system administrator.
